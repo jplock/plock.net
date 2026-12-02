@@ -21,7 +21,7 @@ Front matter is `title` and, for posts, `date`. Output formats are declared once
 ### Adding a post
 
 Create `content/posts/NNNNN_slug.md`, where `NNNNN` is the next zero-padded sequence number (posts
-run `00001`–`00007` today):
+run `00001`–`00008` today):
 
 ```
 ---
@@ -73,7 +73,7 @@ hugo            # builds into public/
 make deploy     # hugo, then rsync public/ to ubuntu@10.0.57.58:/srv/gemini/plock.net/, then clean up
 ```
 
-A clean build produces exactly ten files: seven posts, `index.gmi`, `about.gmi`, `posts.xml`. Any
+A clean build produces exactly eleven files: eight posts, `index.gmi`, `about.gmi`, `posts.xml`. Any
 extra file means a content source is leaking into the output. The deploy mirrors with
 `rsync --delete`, so the server holds exactly the build and nothing else — the trailing slash on
 `public/` is what makes rsync copy the contents rather than the directory. There is no local
